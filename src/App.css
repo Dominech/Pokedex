@@ -1,0 +1,419 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- ESTRUCTURA GENERAL DE CAPAS DEL MAINLAYOUT --- */
+.contenedor_comleto {
+  text-align: -webkit-center;
+  background-color: #060913;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.capa1 {
+  height: 640px;
+  width: 100%;
+  max-width: 480px;
+  background-color: #1e2235;
+  border-radius: 24px;
+  box-shadow: inset -5px -5px 15px #0f111a, inset 5px 5px 15px #3a4161, 0 12px 35px rgba(0,0,0,0.7), 0 0 20px rgba(0, 255, 204, 0.15);
+  border: 2px solid #00ffcc;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+.header {
+  color: #ffffff;
+  text-shadow: 0 0 8px #00ffcc, 0 0 15px rgba(0, 255, 204, 0.5);
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 4px;
+  font-family: monospace;
+}
+
+/* --- CONTENEDOR NEGRE INTERIOR --- */
+.container {
+  background-color: #050811;
+  border: 3px solid #101726;
+  border-radius: 8px;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.95), 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* Distribució DE POKEBALL */
+.pokedex-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- PANEL ESQUERRA--- */
+.databank-panel {
+  width: 45%;
+  height: 100%;
+  border-right: 2px solid #101726;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.databank-panel h3 {
+  color: #00ffcc;
+  font-size: 12px;
+  margin: 0 0 8px 0;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+  font-family: monospace;
+}
+
+/* ZONA SCROLL TARGETA POKRMÓN */
+.pokemon-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr; 
+  gap: 6px;
+  padding-right: 4px;
+}
+
+/* SCROLLBAR */
+.pokemon-list-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.pokemon-list-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+}
+.pokemon-list-scroll::-webkit-scrollbar-thumb {
+  background: #ff0055;
+  border-radius: 2px;
+  box-shadow: 0 0 8px #ff0055;
+}
+
+/* --- TARJETAS INDIVIDUALS--- */
+.pokemon-card {
+  background: rgba(16, 23, 38, 0.7);
+  border: 1px solid #1f2d47;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-decoration: none;
+  color: #8da2c4;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.card-avatar-box {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,0.1));
+}
+
+.list-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pokemon-name {
+  margin: 4px 0 0 0;
+  font-size: 10px;
+  font-weight: bold;
+  text-align: center;
+  font-family: monospace;
+  letter-spacing: 0.5px;
+}
+
+.pokemon-card:hover {
+  background: rgba(255, 0, 85, 0.1);
+  border-color: #ff0055;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(255, 0, 85, 0.4), inset 0 0 6px rgba(255, 0, 85, 0.2);
+  transform: translateY(-1px);
+}
+
+/* --- PANEL dret --- */
+.details-panel-container {
+  width: 55%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pokemon-detail-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.detail-loading {
+  color: #ff0055;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 50%;
+  font-family: monospace;
+  text-shadow: 0 0 5px #ff0055;
+}
+
+.detail-header h2 {
+  color: #ffffff;
+  font-size: 13px;
+  margin: 0 0 10px 0;
+  border-bottom: 1px solid #101726;
+  padding-bottom: 4px;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detail-avatar-box {
+  background: rgba(8, 12, 23, 0.9);
+  border: 1px dashed #ff0055;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80px;
+  border-radius: 6px;
+  box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.1);
+  filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.2));
+}
+
+.detail-sprite {
+  width: 80px;
+  height: 80px;
+}
+
+.detail-stats-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-stats-box h3 {
+  color: #ff0055;
+  font-size: 11px;
+  margin: 4px 0;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  font-size: 9px;
+  color: #a4b8d4;
+  font-family: monospace;
+}
+
+.stat-name {
+  width: 45px;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  background: #0f1524;
+  height: 6px;
+  margin: 0 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #1a2336;
+}
+
+.stat-bar-fill {
+  background: linear-gradient(90deg, #00ffcc, #00ffaa);
+  height: 100%;
+  box-shadow: 0 0 10px #00ffcc, 0 0 4px #00ffcc;
+}
+
+.stat-value {
+  width: 18px;
+  text-align: right;
+  color: #00ffcc;
+  font-weight: bold;
+}
+
+.detail-moves-box {
+  margin-top: auto;
+}
+
+.detail-moves-box h3 {
+  color: #ff0055;
+  font-size: 11px;
+  margin: 4px 0;
+  font-family: monospace;
+  letter-spacing: 1px;
+}
+
+.moves-chips {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
+.move-chip {
+  background: rgba(16, 23, 38, 0.8);
+  border: 1px solid #243552;
+  color: #ffffff;
+  font-size: 8px;
+  padding: 3px;
+  text-align: center;
+  border-radius: 4px;
+  font-family: monospace;
+  transition: all 0.2s ease;
+}
+
+.move-chip:hover {
+  border-color: #00ffcc;
+  box-shadow: 0 0 6px rgba(0, 255, 204, 0.3);
+}
+
+/* --- Cruzeta pokeball--- */
+.controls {
+  margin-top: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 40px);
+  justify-content: center;
+  align-content: center;
+  background: #111422;
+  padding: 10px;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.6), inset 0 0 10px rgba(0,0,0,0.5);
+  border: 2px solid #2a304d;
+  position: relative; 
+}
+
+.controls button {
+  background: #2a304d;
+  border: 1px solid #181c2e;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.controls button:active {
+  background: #ff0055;
+  box-shadow: 0 0 10px #ff0055;
+}
+
+.btn-up { grid-column: 2; grid-row: 1; border-radius: 6px 6px 0 0; border-bottom: none; }
+.btn-down { grid-column: 2; grid-row: 3; border-radius: 0 0 6px 6px; border-top: none; }
+.btn-left { grid-column: 1; grid-row: 2; border-radius: 6px 0 0 6px; border-right: none; }
+.btn-rigth { grid-column: 3; grid-row: 2; border-radius: 0 6px 6px 0; border-left: none; }
+
+.pokeball-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(to bottom, #111422 50%, #facc15 50%);
+  border: 4px solid #050811;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.pokeball-btn::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 4px;
+  background-color: #050811;
+  top: calc(50% - 2px);
+}
+
+.pokeball-center {
+  width: 12px;
+  height: 12px;
+  background-color: #ffffff;
+  border: 3px solid #050811;
+  border-radius: 50%;
+  z-index: 11;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pokeball-btn.active {
+  background: linear-gradient(to bottom, #00ffcc 50%, #09111c 50%);
+  border-color: #00ffcc;
+  box-shadow: 0 0 20px #00ffcc, inset 0 0 8px rgba(0, 255, 204, 0.5);
+  animation: pulseBall 1.2s infinite alternate;
+}
+
+.pokeball-btn.active .pokeball-center {
+  background-color: #00ffcc;
+  border-color: #00ffcc;
+  box-shadow: 0 0 8px #00ffcc;
+}
+
+@keyframes pulseBall {
+  from { transform: translate(-50%, -50%) scale(1); }
+  to { transform: translate(-50%, -50%) scale(1.08); }
+}
